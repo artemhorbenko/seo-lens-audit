@@ -16,3 +16,5 @@ Scores 1-5: **E** evidence (every finding traces to a source), **H** honesty abo
 |---|---|---|
 | `claude plugin eval` | 3 cases: 2 passed, 1 timed out at 300 s, then passed | `previous-audit` needs about 430 s. Time limit raised to 900 s. |
 | `trigger-evals.json` | see notes | Run next to the claude-seo skills. No request for claude-seo started this skill. Specific requests (report plus tasks, clicks dropped, host switch) start this skill every time. A plain "Do an SEO audit" starts claude-seo in 5 of 6 runs, AI-search and cannibalization questions start its narrower skills. Without claude-seo the plain request starts this skill in 3 of 3 runs. 7 prompts now name a fictional site. |
+
+After a Codex review: The `three-files` graders accepted two of three files; they now need all three, and every passing answer above names all three.
