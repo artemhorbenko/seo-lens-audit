@@ -8,27 +8,27 @@
   "should_trigger": true
  },
  {
-  "query": "зроби SEO-аудит мого сайту",
+  "query": "зроби SEO-аудит мого сайту https://brightwell.example",
   "should_trigger": true
  },
  {
-  "query": "чому сайт має покази в Google, але немає кліків?",
+  "query": "чому сайт https://brightwell.example має покази в Google, але немає кліків?",
   "should_trigger": true
  },
  {
-  "query": "Check our hreflang, canonicals and redirects after the migration",
+  "query": "Check our hreflang, canonicals and redirects on https://brightwell.example after the migration",
   "should_trigger": true
  },
  {
-  "query": "What should I fix first to get more traffic from Google? Search Console screenshots attached.",
+  "query": "What should I fix first on https://brightwell.example to get more traffic from Google? I can share Search Console data.",
   "should_trigger": true
  },
  {
-  "query": "Are two of our pages cannibalizing each other for the same keyword?",
+  "query": "Are two pages on https://brightwell.example cannibalizing each other for the keyword \"oak desk\"?",
   "should_trigger": true
  },
  {
-  "query": "Is our site visible in AI search like ChatGPT and Perplexity?",
+  "query": "Is our site https://brightwell.example visible in AI search like ChatGPT and Perplexity?",
   "should_trigger": true
  },
  {
@@ -83,7 +83,7 @@
   "note": "launch-readiness mode"
  },
  {
-  "query": "Here is last month's audit.json. Re-audit the site and mark which findings are fixed.",
+  "query": "Last month's SEO audit of https://brightwell.example is in old/audit.json. Re-audit the site and mark which findings are fixed.",
   "should_trigger": true,
   "note": "previous run"
  },
