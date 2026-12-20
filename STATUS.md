@@ -6,6 +6,7 @@ Living state of the work. Update at the end of every session. Public repo: no re
 
 ## Done recently
 
+- Versioning (maintainer decision 2026-12-21): no version bump until the marketplace release, which will be 1.0.0. No one else has installed the plugins yet.
 - Release prep, part 2 (2026-12-20): renamed from `seo-audit`; private demo link replaced by fresh screenshots and the example brief. GitHub description and topics set. Version, tag and release: maintainer.
 - Release prep (2026-12-20, local): plugin evals pass, trigger evals run against the claude-seo name clash; eval files only, the skill itself did not change. Details in `evals/results.md`.
 - Review round 2 (local): validator type-checks nested `handoff` fields (context, period, constraints, measurement, decisions) and `build_handoff.py --force` renders on normalized data instead of crashing; every KPI needs a non-empty string label `l`, at most 4 KPIs (schema maxItems). Regression cases in `tests/test_broken_inputs.py`.
