@@ -8,7 +8,7 @@ import json
 import pathlib
 import sys
 
-S = pathlib.Path(__file__).resolve().parent.parent / "plugins/seo-audit/skills/seo-audit"
+S = pathlib.Path(__file__).resolve().parent.parent / "plugins/seo-lens-audit/skills/seo-lens-audit"
 sys.path.insert(0, str(S / "scripts"))
 from validate_audit import validate  # noqa: E402
 from build_report import build  # noqa: E402

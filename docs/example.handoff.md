@@ -1,6 +1,6 @@
 # Hands-off brief: SEO audit: demo report
 
-> For an AI agent (or a developer) implementing the fixes. Generated from audit.json by seo-audit; the human-readable report is built from the same file.
+> For an AI agent (or a developer) implementing the fixes. Generated from audit.json by seo-lens-audit; the human-readable report is built from the same file.
 
 ## How to use this brief
 

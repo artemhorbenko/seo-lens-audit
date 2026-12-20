@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Renamed from `seo-audit` to `seo-lens-audit`** (repository, marketplace, plugin, skill, ZIP), because the claude-seo plugin also has a skill named `seo-audit`. If you installed the old name, uninstall it and install `seo-lens-audit@seo-lens-audit`. `audit.json` files with `"skill": "seo-audit"` are still accepted and compared.
+- Launch checks name the candidate and the live host in the chat reply, list blockers apart from improvements and report the URL-by-URL parity check.
+
 ## 1.2.0 - 2026-11-29
 
 - **Launch-readiness mode.** Before a domain, platform or language-URL switch the skill judges the candidate host against the live one: a URL-by-URL parity crawl of both hosts (`url-parity.csv`, listed as an attachment), a ready / not ready verdict strip under the headline with the blockers, and the same verdict as the first section of the brief. New example `assets/example-audit.launch.en.json`.

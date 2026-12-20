@@ -1,4 +1,4 @@
-# seo-audit — notes for Claude and contributors
+# seo-lens-audit — notes for Claude and contributors
 
 Start every session by reading this file and STATUS.md, then continue from Next. End every session by updating STATUS.md and committing.
 
@@ -8,9 +8,9 @@ A public Claude skill (Claude Code plugin + Claude app skill ZIP) that audits a 
 
 ```
 .claude-plugin/marketplace.json        this repo is a plugin marketplace
-plugins/seo-audit/                     the only folder that ships to users
+plugins/seo-lens-audit/                     the only folder that ships to users
   .claude-plugin/plugin.json
-  skills/seo-audit/
+  skills/seo-lens-audit/
     SKILL.md                           the process Claude follows
     references/                        lenses, data sources, report spec, handoff spec, audit.schema.json
     assets/                            report-template.html, example audits (uk, en)
@@ -18,7 +18,7 @@ plugins/seo-audit/                     the only folder that ships to users
 tests/                                 broken-input regression checks (not shipped)
 evals/                                 scenarios, trigger prompts, results log (anonymised)
 docs/                                  README screenshots, example hands-off brief
-seo-audit-skill.zip                    Claude app upload, rebuilt on every skill change
+seo-lens-audit-skill.zip                    Claude app upload, rebuilt on every skill change
 CLAUDE.md, STATUS.md, CHANGELOG.md,    repo docs; never move them into plugins/
 ROADMAP.md
 ```
@@ -38,7 +38,7 @@ ROADMAP.md
 ## Build and check
 
 ```
-S=plugins/seo-audit/skills/seo-audit
+S=plugins/seo-lens-audit/skills/seo-lens-audit
 python $S/scripts/validate_audit.py audit.json
 python $S/scripts/build_report.py audit.json report.html
 python $S/scripts/validate_audit.py --top3 audit.json
@@ -52,10 +52,10 @@ Before committing a template or script change, run them on every `assets/example
 
 ## Release
 
-1. Bump the version in `.claude-plugin/marketplace.json` and `plugins/seo-audit/.claude-plugin/plugin.json`.
+1. Bump the version in `.claude-plugin/marketplace.json` and `plugins/seo-lens-audit/.claude-plugin/plugin.json`.
 2. Add a section to `CHANGELOG.md` (user-facing changes only).
-3. Rebuild the ZIP: `cd plugins/seo-audit/skills && rm -f ../../../seo-audit-skill.zip && zip -qr ../../../seo-audit-skill.zip seo-audit -x '*/__pycache__/*'`
-4. `claude plugin validate --strict .` and `claude plugin validate --strict plugins/seo-audit`
+3. Rebuild the ZIP: `cd plugins/seo-lens-audit/skills && rm -f ../../../seo-lens-audit-skill.zip && zip -qr ../../../seo-lens-audit-skill.zip seo-lens-audit -x '*/__pycache__/*'`
+4. `claude plugin validate --strict .` and `claude plugin validate --strict plugins/seo-lens-audit`
 5. Commit, push; tags and GitHub releases are created by the maintainer.
 
 ## Shared core

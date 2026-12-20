@@ -2,10 +2,11 @@
 
 Living state of the work. Update at the end of every session. Public repo: no real site names, client data or private links here.
 
-**Version:** 1.2.0 (2026-11-29, pushed 2026-11-30). Release-prep changes from 2026-12-20 are on the local branch `release-prep`, not pushed.
+**Version:** 1.2.0 (2026-11-29, pushed 2026-11-30). Release-prep changes from 2026-12-20 are on `main` without a version bump.
 
 ## Done recently
 
+- Release prep, part 2 (2026-12-20): renamed from `seo-audit`; private demo link replaced by fresh screenshots and the example brief. GitHub description and topics set. Version, tag and release: maintainer.
 - Release prep (2026-12-20, local): plugin evals pass, trigger evals run against the claude-seo name clash; eval files only, the skill itself did not change. Details in `evals/results.md`.
 - Review round 2 (local): validator type-checks nested `handoff` fields (context, period, constraints, measurement, decisions) and `build_handoff.py --force` renders on normalized data instead of crashing; every KPI needs a non-empty string label `l`, at most 4 KPIs (schema maxItems). Regression cases in `tests/test_broken_inputs.py`.
 - Review round 2 (local): build_report embeds every `<` as `\u003c` (a `<!--` in audit text no longer blanks the page).
@@ -24,7 +25,7 @@ Living state of the work. Update at the end of every session. Public repo: no re
 ## Next
 
 1. Maintainer: review and push 1.2.0; create tags v1.0.0, v1.1.0, v1.2.0 and a GitHub Release.
-2. Run `claude plugin eval plugins/seo-audit --allow-tools Write Edit Bash --runs 1` and the trigger evals (incl. the claude-seo name clash) with skill-creator; log results in `evals/results.md`. Done 2026-12-20, see `evals/results.md`.
+2. Run `claude plugin eval plugins/seo-lens-audit --allow-tools Write Edit Bash --runs 1` and the trigger evals (incl. the claude-seo name clash) with skill-creator; log results in `evals/results.md`. Done 2026-12-20, see `evals/results.md`.
 3. Test in Claude Code desktop and in the Claude app (upload the ZIP); rerun a real pre-switch audit in launch-readiness mode.
 4. Not done in 1.2.0 (see ROADMAP): CrUX history and LCP subparts when an API key exists; optional `serpType` schema field for the page-type check; a Ukrainian launch example; Playwright lab-speed fallback script; an explicit `top3` override; parallel lens agents for big sites.
 5. Add a check script for agents that runs the brief's `curl` acceptance criteria and marks them passed or failed (see ROADMAP.md).

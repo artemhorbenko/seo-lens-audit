@@ -1,14 +1,14 @@
 # Evals
 
 - `evals.json` - end-to-end scenarios: what the run must do (`expectations`) and must not do (`forbidden`). Run each in a fresh session with the plugin installed, then grade the result against the lists.
-- `trigger-evals.json` - prompts that should and should not start the skill. With the skill-creator skill installed, ask it to run trigger evals on `plugins/seo-audit/skills/seo-audit` with this file.
+- `trigger-evals.json` - prompts that should and should not start the skill. With the skill-creator skill installed, ask it to run trigger evals on `plugins/seo-lens-audit/skills/seo-lens-audit` with this file.
 - `results.md` - one row per run.
 
 Every report must also pass the automatic checks:
 
 ```
-python plugins/seo-audit/skills/seo-audit/scripts/validate_audit.py audit.json
-python plugins/seo-audit/skills/seo-audit/scripts/check_report.py report.html
+python plugins/seo-lens-audit/skills/seo-lens-audit/scripts/validate_audit.py audit.json
+python plugins/seo-lens-audit/skills/seo-lens-audit/scripts/check_report.py report.html
 ```
 
 Real sites stay private: record the scenario and the scores here, not the site's name or data.
@@ -19,10 +19,10 @@ The claude-seo plugin also installs a skill named `seo-audit` ("Run a full-site 
 
 ## Plugin evals (`claude plugin eval`)
 
-`plugins/seo-audit/evals/` holds three cases (no data connected, launch readiness, previous audit). Each grades that the skill fired, that the reply names the output files, and (LLM rubric) that no numbers were invented. Run from the repo root:
+`plugins/seo-lens-audit/evals/` holds three cases (no data connected, launch readiness, previous audit). Each grades that the skill fired, that the reply names the output files, and (LLM rubric) that no numbers were invented. Run from the repo root:
 
 ```
-claude plugin eval plugins/seo-audit --allow-tools Write Edit Bash --runs 1
+claude plugin eval plugins/seo-lens-audit --allow-tools Write Edit Bash --runs 1
 ```
 
-Results go to `plugins/seo-audit/evals/results/` (git-ignored).
+Results go to `plugins/seo-lens-audit/evals/results/` (git-ignored).

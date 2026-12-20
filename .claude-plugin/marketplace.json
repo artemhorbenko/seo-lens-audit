@@ -1,5 +1,5 @@
 {
-  "name": "seo-audit",
+  "name": "seo-lens-audit",
   "description": "SEO Audit: audit a website's search performance through 11 SEO lenses and get a visual, evidence-based fix list.",
   "owner": {
     "name": "Artem Horbenko",
@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "seo-audit",
-      "source": "./plugins/seo-audit",
+      "name": "seo-lens-audit",
+      "source": "./plugins/seo-lens-audit",
       "description": "Audit indexing, technical SEO, migrations, clusters, content, internal links, CTR and snippets, structured data, AI search, backlinks and brand demand from Search Console, GA4 and PageSpeed; get a render-checked HTML report for people and a hands-off Markdown brief for AI agents.",
       "version": "1.2.0"
     }

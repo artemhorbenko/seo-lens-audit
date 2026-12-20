@@ -1,8 +1,8 @@
-# SEO Audit
+# SEO Lens Audit
 
 A Claude skill that audits a website's search performance through **11 SEO lenses** and delivers two outputs from the same data: a visual, evidence-based **report for people** and a **hands-off brief for AI agents** that implement the fixes. It reads Google Search Console, GA4, PageSpeed Insights and the live site **read-only**, and never invents a number to fill a gap.
 
-**Live demo:** [English](https://claude.ai/artifact/WY6Vo8mEAYck5h31ha9LYh) (fictional online store "Brightwell" after a platform migration, made-up data).
+**Demo:** the screenshots on this page (fictional online store "Brightwell" after a platform migration, made-up data) · [example hands-off brief](docs/example.handoff.md).
 
 Companion skill: [product-lens-audit](https://github.com/artemhorbenko/product-lens-audit) audits the product and its strategy (CRO, JTBD, growth loops...). This one stays on search.
 
@@ -72,15 +72,22 @@ Read-only by design: no "Request indexing", no sitemap submits, no redirect or s
 ### Claude Code (terminal, desktop app, VS Code)
 
 ```
-/plugin marketplace add artemhorbenko/seo-audit
-/plugin install seo-audit@seo-audit
+/plugin marketplace add artemhorbenko/seo-lens-audit
+/plugin install seo-lens-audit@seo-lens-audit
 ```
 
 Then ask, for example: *"Run an SEO audit of example.com; we moved to a new CMS last week"*.
 
+**Renamed:** this skill was called `seo-audit`. If you installed it under that name, remove the old plugin and marketplace, then run the two commands above. Older `audit.json` files with `"skill": "seo-audit"` still work.
+
+```
+/plugin uninstall seo-audit@seo-audit
+/plugin marketplace remove seo-audit
+```
+
 ### Claude app (claude.ai, desktop, mobile)
 
-1. Download `seo-audit-skill.zip` from this repository ([direct download](https://github.com/artemhorbenko/seo-audit/raw/main/seo-audit-skill.zip)).
+1. Download `seo-lens-audit-skill.zip` from this repository ([direct download](https://github.com/artemhorbenko/seo-lens-audit/raw/main/seo-lens-audit-skill.zip)).
 2. Make sure code execution is on (Settings → Capabilities).
 3. Go to **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the ZIP.
 
@@ -88,7 +95,7 @@ See Anthropic's guide: [Use skills in Claude](https://support.claude.com/en/arti
 
 ### Any other agent that reads SKILL.md
 
-Copy `plugins/seo-audit/skills/seo-audit/` into your agent's skills folder.
+Copy `plugins/seo-lens-audit/skills/seo-lens-audit/` into your agent's skills folder.
 
 ## Data sources
 
@@ -106,7 +113,7 @@ The skill works with just a URL, but Search Console is what makes it sharp. Conn
 ## Build and check a report yourself
 
 ```
-S=plugins/seo-audit/skills/seo-audit
+S=plugins/seo-lens-audit/skills/seo-lens-audit
 python $S/scripts/validate_audit.py audit.json          # data and rules, standard library only
 python $S/scripts/build_report.py audit.json report.html
 python $S/scripts/build_handoff.py audit.json handoff.md --json tasks.json
@@ -126,9 +133,9 @@ Start from `$S/assets/example-audit.en.json` (or the Ukrainian `example-audit.js
 
 ```
 .claude-plugin/marketplace.json        marketplace catalog (this repo)
-plugins/seo-audit/
+plugins/seo-lens-audit/
   .claude-plugin/plugin.json
-  skills/seo-audit/
+  skills/seo-lens-audit/
     SKILL.md                           the process
     references/lenses.md               the 11 SEO lenses and the maturity stage
     references/data-sources.md         what to read in GSC, GA4, the site, PageSpeed; fallbacks; read-only rules
@@ -150,12 +157,12 @@ plugins/seo-audit/
   evals/                               claude plugin eval cases
 evals/                                 test scenarios, trigger prompts, results log
 docs/                                  screenshots
-seo-audit-skill.zip                    the skill packaged for upload to the Claude app
+seo-lens-audit-skill.zip                    the skill packaged for upload to the Claude app
 ```
 
 ## Works well with
 
-- [claude-seo](https://github.com/AgriciDaniel/claude-seo) commands for what this skill does not build: `/seo schema`, `/seo hreflang`, `/seo sitemap` (generation), `/seo local` and `/seo maps`, `/seo agentic`, `/seo drift baseline` after fixes ship. Note that claude-seo also has a skill named `seo-audit` (a scored checklist); ask for "the report and handoff.md" or name this plugin to get this one.
+- [claude-seo](https://github.com/AgriciDaniel/claude-seo) commands for what this skill does not build: `/seo schema`, `/seo hreflang`, `/seo sitemap` (generation), `/seo local` and `/seo maps`, `/seo agentic`, `/seo drift baseline` after fixes ship. Note that claude-seo also has a skill named `seo-audit` (a scored checklist); a plain "do an SEO audit" may start that one, so type `/seo-lens-audit` or ask for "the report and handoff.md" to get this one.
 - `ce-doc-review` to review `handoff.md` as a plan before an agent runs it; skill-creator to tune the description and run the trigger evals.
 
 ## Roadmap
@@ -172,7 +179,7 @@ MIT - see [LICENSE](LICENSE).
 
 **SEO Audit** - скіл для Claude, який перевіряє пошукову видимість сайту через 11 SEO-лінз і видає візуальний звіт: найбільша втрата в заголовку, втрати проти цілі, технічний чекліст, шлях від Googlebot до заявки, матриця вплив-зусилля і пріоритизований план виправлень. Біля кожної знахідки є доказ (рядки Search Console, URL, коди відповідей), а кожен термін має підказку. Дані читаються лише на читання: без запитів на індексацію, без змін налаштувань, без обходу захисту від ботів. Чого немає в джерелах, того немає й у звіті: на місці числа стоїть «немає даних».
 
-**Демо-звіт:** [англійською](https://claude.ai/artifact/WY6Vo8mEAYck5h31ha9LYh) (вигаданий магазин «Brightwell» після міграції, умовні дані). Українська версія того самого прикладу - `assets/example-audit.json`.
+**Демо:** скріншоти на цій сторінці (вигаданий магазин «Brightwell» після міграції, умовні дані) · [приклад hands-off брифу](docs/example.handoff.md). Українська версія того самого прикладу - `assets/example-audit.json`.
 
 **11 лінз у 4 групах:**
 - **Доступ для пошуку:** індексація і краулінг; технічна база (коди відповідей, редиректи, canonical, hreflang, sitemap, robots.txt, Core Web Vitals); ризики міграції й редизайну.
@@ -185,10 +192,10 @@ MIT - see [LICENSE](LICENSE).
 Встановлення в Claude Code:
 
 ```
-/plugin marketplace add artemhorbenko/seo-audit
-/plugin install seo-audit@seo-audit
+/plugin marketplace add artemhorbenko/seo-lens-audit
+/plugin install seo-lens-audit@seo-lens-audit
 ```
 
 **Два результати з одного `audit.json`:** звіт із дизайном для людей і hands-off бриф у Markdown для AI-агентів (контекст, обмеження, рішення для людини, задачі `SEO-01`… з точними URL, поточними й потрібними значеннями, кроками й критеріями приймання, які агент може перевірити сам).
 
-Для Claude app завантажте ZIP з репозиторію ([пряме завантаження](https://github.com/artemhorbenko/seo-audit/raw/main/seo-audit-skill.zip)), потім **Customize → Skills → + → Create skill → Upload a skill**.
+Для Claude app завантажте ZIP з репозиторію ([пряме завантаження](https://github.com/artemhorbenko/seo-lens-audit/raw/main/seo-lens-audit-skill.zip)), потім **Customize → Skills → + → Create skill → Upload a skill**.

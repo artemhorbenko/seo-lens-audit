@@ -68,7 +68,7 @@
   "should_trigger": false
  },
  {
-  "query": "run seo-audit on example.com and give me the report plus a task list my coding agent can implement",
+  "query": "run seo-lens-audit on example.com and give me the report plus a task list my coding agent can implement",
   "should_trigger": true,
   "note": "name clash: claude-seo also ships a skill named seo-audit"
  },
